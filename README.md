@@ -25,3 +25,7 @@ Edit `src/data/shop.ts` only:
 1. Replace `demo.ratesVnd` with the official daily rates.
 2. Confirm or remove `demo.whatsappUrl` and `demo.zaloUrl`.
 3. Set `demo.enabled` to `false` when every sample label should disappear.
+
+## Images
+
+Editorial photos live in `public/images/` as WebP. Because the publish path used here can only push text files, the repo also stores `*.webp.b64` sidecars. `npm run dev` and `npm run build` run `scripts/decode-images.mjs` first and write the WebP files when they are missing.
