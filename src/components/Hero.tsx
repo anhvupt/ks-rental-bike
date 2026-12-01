@@ -5,7 +5,7 @@ import { SpeedStreaks } from "./SpeedStreaks";
 
 export function Hero({ locale, t }: { locale: Locale; t: Copy }) {
   return (
-    <section className="grain relative isolate min-h-[88svh] overflow-x-clip overflow-y-hidden bg-pine-deep text-mist">
+    <section className="grain relative isolate min-h-[88svh] overflow-x-clip overflow-y-hidden bg-asphalt text-paper">
       <div className="hero-media absolute inset-0 overflow-hidden">
         <Image
           src={shop.heroImage}
@@ -17,15 +17,16 @@ export function Hero({ locale, t }: { locale: Locale; t: Copy }) {
         />
         <SpeedStreaks />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-pine-deep via-pine-deep/55 to-pine-deep/20" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-asphalt via-asphalt/75 to-asphalt/35" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_22%,rgb(13_15_18_/_0.62)_100%)]" />
       <div className="relative z-10 mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20">
-        <p className="reveal is-in text-xs uppercase tracking-[0.28em] text-amber-soft">
+        <p className="reveal is-in text-xs font-medium uppercase tracking-[0.22em] text-signal">
           {t.hero.eyebrow}
         </p>
-        <h1 className="reveal is-in font-display mt-4 max-w-3xl text-4xl text-mist sm:text-6xl md:text-[4.4rem]">
+        <h1 className="reveal is-in font-display mt-4 max-w-3xl text-[1.85rem] text-paper sm:text-5xl md:text-[3.35rem]">
           {t.hero.title}
         </h1>
-        <p className="reveal is-in mt-5 max-w-xl text-base text-mist/90 sm:text-lg">
+        <p className="reveal is-in mt-5 max-w-xl text-base leading-relaxed text-paper/90 sm:text-lg">
           {t.hero.lead}
         </p>
         <div className="reveal is-in mt-8 flex flex-wrap items-center gap-3">
@@ -37,16 +38,16 @@ export function Hero({ locale, t }: { locale: Locale; t: Copy }) {
           </a>
           <a
             href={pathFor(locale, "fleet")}
-            className="ghost-btn inline-flex rounded-full border border-mist/40 px-5 py-3 text-sm font-medium text-mist hover:border-amber-soft hover:text-amber-soft"
+            className="ghost-btn inline-flex rounded-full border border-paper/25 px-5 py-3 text-sm font-medium text-paper hover:border-signal hover:text-signal"
           >
             {t.hero.ctaFleet}
           </a>
         </div>
-        <p className="reveal is-in mt-6 text-sm text-mist/75">{t.hero.hours}</p>
-        <p className="mt-3 text-[0.7rem] text-mist/55">{t.hero.imageNote}</p>
+        <p className="reveal is-in mt-6 text-sm text-steel">{t.hero.hours}</p>
+        <p className="mt-3 text-[0.7rem] leading-relaxed text-steel">{t.hero.imageNote}</p>
       </div>
       <svg
-        className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-16 w-full text-mist"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-16 w-full text-signal"
         viewBox="0 0 1200 80"
         preserveAspectRatio="none"
         aria-hidden="true"
@@ -58,7 +59,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Copy }) {
           fill="none"
           stroke="currentColor"
           strokeWidth="1.25"
-          opacity="0.45"
+          opacity="0.55"
         />
       </svg>
     </section>
