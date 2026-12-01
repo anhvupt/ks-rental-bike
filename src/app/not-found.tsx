@@ -15,11 +15,11 @@ export default async function NotFound() {
       <DemoBanner t={t} />
       <Header locale={locale} t={t} />
       <main className="mx-auto flex min-h-[70svh] max-w-3xl flex-col justify-center px-4 py-20 sm:px-6">
-        <p className="text-xs uppercase tracking-[0.24em] text-amber">404</p>
-        <h1 className="font-display mt-4 text-4xl text-pine sm:text-6xl">
+        <p className="text-xs font-medium uppercase tracking-[0.22em] text-amber">404</p>
+        <h1 className="font-display mt-4 text-4xl text-paper sm:text-6xl">
           {t.notFound.title}
         </h1>
-        <p className="mt-5 max-w-xl text-ink-soft">{t.notFound.lead}</p>
+        <p className="mt-5 max-w-xl leading-relaxed text-steel">{t.notFound.lead}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href={pathFor(locale)}
@@ -29,7 +29,7 @@ export default async function NotFound() {
           </a>
           <a
             href={shop.phone.tel}
-            className="inline-flex rounded-full border border-pine px-5 py-3 text-sm font-medium text-pine"
+            className="inline-flex rounded-full border border-line px-5 py-3 text-sm font-medium text-paper"
           >
             {t.nav.call}
           </a>

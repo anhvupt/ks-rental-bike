@@ -17,14 +17,14 @@ export function Header({ locale, t }: { locale: Locale; t: Copy }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-stone/70 bg-mist/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-asphalt/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <a href={pathFor(locale)} aria-label={t.nav.home} className="shrink-0">
           <Logo />
         </a>
-        <nav className="hidden items-center gap-6 text-[0.92rem] text-ink-soft lg:flex">
+        <nav className="hidden items-center gap-6 text-[0.88rem] font-medium tracking-[0.04em] text-steel lg:flex">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="hover:text-pine">
+            <a key={link.href} href={link.href} className="hover:text-signal">
               {link.label}
             </a>
           ))}
@@ -33,7 +33,7 @@ export function Header({ locale, t }: { locale: Locale; t: Copy }) {
           <a
             href={other}
             hrefLang={locale === "vi" ? "en" : "vi"}
-            className="rounded-full border border-stone px-3 py-1.5 text-xs font-medium tracking-[0.14em] text-ink-soft hover:border-pine hover:text-pine"
+            className="rounded-full border border-line px-3 py-1.5 text-xs font-medium tracking-[0.14em] text-steel hover:border-signal hover:text-signal"
             aria-label={t.nav.switchLabel}
           >
             {t.nav.switchCode}
@@ -46,7 +46,7 @@ export function Header({ locale, t }: { locale: Locale; t: Copy }) {
           </a>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone text-pine lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-paper lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
@@ -63,14 +63,14 @@ export function Header({ locale, t }: { locale: Locale; t: Copy }) {
       {open ? (
         <nav
           id="mobile-nav"
-          className="border-t border-stone px-4 py-3 lg:hidden"
+          className="border-t border-line bg-asphalt-mid px-4 py-3 lg:hidden"
         >
           <ul className="flex flex-col gap-2 text-sm">
             {links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="block rounded-lg px-2 py-2 text-ink hover:bg-mist-deep"
+                  className="block rounded-lg px-2 py-2 text-paper hover:bg-asphalt-card"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}
