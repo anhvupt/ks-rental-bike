@@ -10,10 +10,10 @@ export function FAQ({ t }: { t: Copy }) {
   return (
     <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-20 sm:px-6">
       <Reveal>
-        <p className="text-xs uppercase tracking-[0.24em] text-amber">{t.faq.eyebrow}</p>
-        <h2 className="font-display mt-3 text-3xl text-pine sm:text-5xl">{t.faq.title}</h2>
+        <p className="text-xs font-medium uppercase tracking-[0.22em] text-amber">{t.faq.eyebrow}</p>
+        <h2 className="font-display mt-3 text-[1.75rem] text-paper sm:text-4xl lg:text-5xl">{t.faq.title}</h2>
       </Reveal>
-      <div className="mt-10 divide-y divide-stone border-y border-stone">
+      <div className="mt-10 divide-y divide-line border-y border-line">
         {t.faq.items.map((item, i) => {
           const isOpen = open === i;
           const panelId = `faq-panel-${i}`;
@@ -29,10 +29,10 @@ export function FAQ({ t }: { t: Copy }) {
                   className="flex w-full items-start justify-between gap-4 py-5 text-left"
                   onClick={() => setOpen(isOpen ? null : i)}
                 >
-                  <span className="font-display text-xl text-pine">{item.q}</span>
+                  <span className="font-display text-xl leading-snug text-paper">{item.q}</span>
                   <span
                     aria-hidden="true"
-                    className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-stone text-lg leading-none text-pine"
+                    className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-lg leading-none text-signal"
                   >
                     {isOpen ? "–" : "+"}
                   </span>
@@ -43,7 +43,7 @@ export function FAQ({ t }: { t: Copy }) {
                 role="region"
                 aria-labelledby={btnId}
                 hidden={!isOpen}
-                className="pb-5 text-ink-soft"
+                className="pb-5 leading-relaxed text-steel"
               >
                 {item.a}
               </div>
