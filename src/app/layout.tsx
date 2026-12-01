@@ -1,25 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, Fraunces } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import { siteUrl, type Locale } from "@/data/shop";
 import "./globals.css";
 
-const beVietnam = Be_Vietnam_Pro({
-  variable: "--font-be-vietnam",
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B1C14",
+  themeColor: "#0D0F12",
   width: "device-width",
   initialScale: 1,
 };
@@ -38,9 +31,11 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${beVietnam.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-mist text-ink">{children}</body>
+      <body className={`${jetbrains.className} min-h-full bg-asphalt text-paper`}>
+        {children}
+      </body>
     </html>
   );
 }

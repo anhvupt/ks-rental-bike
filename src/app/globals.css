@@ -1,24 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-pine: #143226;
-  --color-pine-deep: #0b1c14;
-  --color-pine-mid: #1f4734;
-  --color-mist: #f3eee4;
-  --color-mist-deep: #e8e0d2;
-  --color-stone: #d4cbb8;
-  --color-amber: #e3a01a;
-  --color-amber-soft: #f0c56a;
-  --color-ink: #1a1714;
-  --color-ink-soft: #4a433a;
-  --color-line: color-mix(in oklab, var(--color-ink) 12%, transparent);
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-be-vietnam);
-  --shadow-lift: 0 18px 40px -24px rgb(11 28 20 / 0.55);
+  --color-asphalt: #0d0f12;
+  --color-asphalt-mid: #14171c;
+  --color-asphalt-card: #1b1f26;
+  --color-paper: #f3f4f6;
+  --color-steel: #9ca3af;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-amber: #f97316;
+  --color-signal: #ff6b1a;
+  --font-sans: var(--font-jetbrains);
+  --font-display: var(--font-jetbrains);
+  --font-mono: var(--font-jetbrains);
+  --shadow-lift: 0 22px 44px -24px rgb(0 0 0 / 0.72);
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   --header-offset: 4.75rem;
 }
 
@@ -28,39 +26,49 @@ html {
 
 html,
 body {
-  background: var(--color-mist);
-  color: var(--color-ink);
+  background: var(--color-asphalt);
+  color: var(--color-paper);
   max-width: 100%;
   overflow-x: clip;
 }
 
 body {
-  font-family: var(--font-sans), "Be Vietnam Pro", system-ui, sans-serif;
-  font-feature-settings: "ss01" on, "kern" on;
-  line-height: 1.65;
+  font-family: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  font-feature-settings: "ss01" on, "zero" on, "kern" on;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.75;
+  letter-spacing: 0.012em;
   min-height: 100%;
-  letter-spacing: -0.011em;
+}
+
+p,
+li,
+dd,
+address {
+  text-wrap: pretty;
 }
 
 h1,
 h2,
 h3,
 .font-display {
-  font-family: var(--font-display), Fraunces, "Times New Roman", serif;
-  font-feature-settings: "ss01" on, "soft" on;
-  letter-spacing: -0.03em;
-  line-height: 1.18;
-  font-weight: 520;
+  font-family: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  font-feature-settings: "ss01" on, "zero" on, "kern" on;
+  letter-spacing: -0.012em;
+  line-height: 1.32;
+  font-weight: 700;
   text-wrap: balance;
 }
 
 ::selection {
-  background: var(--color-amber-soft);
-  color: var(--color-pine-deep);
+  background: var(--color-signal);
+  color: var(--color-asphalt);
 }
 
 a {
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.22em;
 }
 
 .grain {
@@ -72,8 +80,8 @@ a {
   pointer-events: none;
   position: absolute;
   inset: 0;
-  opacity: 0.09;
-  mix-blend-mode: multiply;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
   z-index: 2;
 }
@@ -190,9 +198,9 @@ a {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgb(240 197 106 / 0.15) 30%,
-    rgb(243 238 228 / 0.9) 58%,
-    rgb(227 160 26 / 0.0) 100%
+    rgb(249 115 22 / 0.2) 28%,
+    rgb(255 107 26 / 0.95) 58%,
+    rgb(249 115 22 / 0) 100%
   );
   opacity: 0;
   transform: translate3d(55%, 0, 0);
@@ -268,7 +276,7 @@ a {
   margin: 0 auto;
   background-image: repeating-linear-gradient(
     to bottom,
-    rgb(240 197 106 / 0.85) 0 11px,
+    rgb(255 107 26 / 0.92) 0 11px,
     transparent 11px 26px
   );
   transform: translate3d(0, 0, 0);
@@ -304,7 +312,7 @@ a {
   height: 3px;
   overflow: hidden;
   border-radius: 999px;
-  background: color-mix(in oklab, var(--color-pine) 18%, transparent);
+  background: rgb(255 255 255 / 0.1);
 }
 
 .rpm-bar {
@@ -314,7 +322,7 @@ a {
   transform-origin: left center;
   transform: scaleX(0);
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--color-pine-mid), var(--color-amber));
+  background: linear-gradient(90deg, var(--color-amber), var(--color-signal));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -341,6 +349,7 @@ a {
   .card-lift:hover {
     transform: translate3d(0, -7px, 0);
     box-shadow: var(--shadow-lift);
+    border-color: rgb(255 107 26 / 0.35);
   }
 }
 
@@ -357,16 +366,19 @@ a {
 
 .amber-btn {
   background: var(--color-amber);
-  color: var(--color-pine-deep);
+  color: var(--color-asphalt);
+  font-weight: 600;
+  letter-spacing: 0.02em;
   transition:
     background 0.25s ease,
     transform 0.25s ease,
     box-shadow 0.25s ease;
+  box-shadow: 0 8px 22px -12px rgb(249 115 22 / 0.7);
 }
 
 @media (hover: hover) {
   .amber-btn:hover {
-    background: var(--color-amber-soft);
+    background: var(--color-signal);
     transform: translate3d(0, -1px, 0);
   }
 }
@@ -383,7 +395,7 @@ a {
 .filter-btn:focus-visible,
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--color-amber);
+  outline: 2px solid var(--color-signal);
   outline-offset: 3px;
 }
 
